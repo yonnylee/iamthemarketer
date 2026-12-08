@@ -1,0 +1,152 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나는 어떤 마케터일까?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#202c24;font-family:Pretendard,system-ui,sans-serif}main{max-width:670px;margin:auto;padding:36px 20px 64px}header{font-weight:850;padding-bottom:16px;border-bottom:1px solid #deded2}small{color:#526157}.intro{text-align:center;padding:48px 0}.art{font-size:76px;background:#f5d784;border-radius:48% 52% 43% 57%;width:160px;line-height:145px;margin:0 auto 26px}h1{font-size:clamp(35px,7vw,55px);line-height:1.12;letter-spacing:-.065em;margin:15px 0}h2{letter-spacing:-.045em;line-height:1.35}p{line-height:1.65}section{background:#fffef8;border:1px solid #e4e1d4;border-radius:24px;padding:clamp(18px,5vw,34px);margin-top:18px}.meter{margin-top:24px}.labels,.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}progress{appearance:none;width:100%;height:10px;margin-top:8px;accent-color:#2359c7}progress::-webkit-progress-bar{background:#dfE5ef;border-radius:9px}progress::-webkit-progress-value{background:#2359c7;border-radius:9px}button,input,select,textarea{font:inherit}button{border:1px solid #deded3;background:#fffef8;color:inherit;border-radius:12px;padding:12px 16px;cursor:pointer}.primary{background:#2359c7;color:#fff;border-color:#2359c7;font-weight:750}button:focus-visible,a:focus-visible{outline:3px solid #2359c7;outline-offset:3px}.choice{display:block;text-align:left;width:100%;margin:9px 0}.choice:hover,.chosen{border-color:#2359c7;background:#eff4ff}.choice span{display:inline-block;color:#2359c7;font-weight:800;margin-right:10px}.quiet{border:0;background:transparent}.card{text-align:center;background:#eaf0ff}.card .art{margin-bottom:12px}.fields label{display:block;margin:14px 0;font-weight:650}.fields select,.fields input,.fields textarea{display:block;width:100%;padding:10px;border-radius:9px;border:1px solid #cbcec4;margin-top:5px;background:#fff}.fields textarea{min-height:80px}footer{text-align:center;margin-top:28px}a{color:#2359c7}
+</style>
+<main><header>나는 어떤 마케터일까?</header><div id="app"></div><footer><small><span id="data-notice"></span></small></footer></main>
+<script>
+const types=[
+['정리형','🐙','엉킨 일부터 풀고 보는 문어','누가 언제 무엇을 결정할지 잡아주고, 멈춘 일을 다시 움직이는 순간이 좋아요.','엉킨 역할을 정리해서 각자가 자기 판단으로 일하게 만들어보고 싶어요.'],
+['반응형','🐥','댓글부터 열어보는 병아리','사람들이 우리 말을 자기 말처럼 받아치고 친구에게 보내는 순간이 좋아요.','사람들이 친구에게 먼저 보내고 싶어 할 한 문장을 만들어보고 싶어요.'],
+['신념형','🐻','제품의 한 끗을 지키는 곰','끝까지 지킨 제품의 차이를 고객이 먼저 알아봐 주는 순간이 좋아요.','고객이 여기서만 살 수 있다고 느낄 제품의 차이를 완성하고 싶어요.'],
+['승부형','🐯','주문 알림에 귀가 쫑긋한 호랑이','제안을 바꾼 뒤 실제 주문이 들어오고 목표를 넘는 순간이 좋아요.','구매를 망설이는 사람에게 결제할 이유를 만들어주고 싶어요.'],
+['탐구형','🦦','회의가 끝나야 신나는 수달','팀이 감으로 이야기하던 결과에 납득할 만한 이유가 생기는 순간이 좋아요.','아무도 설명하지 못한 결과에서 실제 원인을 찾아내고 싶어요.'],
+['모험형','🐿️','일단 스위치를 눌러보는 다람쥐','작게 띄워본 시도가 예상과 다른 가능성을 보여주는 순간이 좋아요.','낯선 아이디어를 직접 띄우고 어디까지 갈지 보고 싶어요.'],
+['연결형','🦊','만나면 재밌을 얼굴부터 떠올리는 여우','서로 모르던 두 사람이 만나 새로운 일을 벌이는 순간이 좋아요.','아무도 생각하지 못한 두 팀을 연결해서 첫 협업을 만들고 싶어요.']];
+const qs=[
+[0,'팀원이 “이건 너한테 먼저 보여주고 싶었어”라며 보내는 건 보통 뭐예요?',[0,1,2,4],['누가 언제 결정할지 정리가 안 된 출시 일정','사람들이 친구에게 보내고 싶어 할지 궁금한 광고 초안','고객에게 약속해도 될지 애매한 신제품 설명','결과는 나왔는데 이유를 모르는 성과표']],
+[1,'오후 일정이 통째로 비었어요. 나도 모르게 손이 가는 건?',[5,6,3,2],['낯선 첫 문장으로 광고 시안 만들어보기','잘 어울리는 브랜드에 협업 아이디어 적어보기','장바구니에 담아둔 사람이 오늘 결제할 이유 붙여보기','단골이 우리 제품에서 느낀 차이 들어보기']],
+[0,'최근 출시 직전에 일이 꼬였을 때, 제일 먼저 한 행동은?',[0,3,2,6],['오늘 결정할 일부터 나누고 담당자를 정했다','주문에 가장 큰 영향을 줄 부분 하나를 손봤다','지금 버전이 고객에게 한 약속을 지키는지 확인했다','이 문제를 같이 풀 사람에게 연락했다']],
+[1,'동료가 일하는 모습을 구경할 수 있다면 어디에 앉을래요?',[1,4,5,6],['댓글 몇 줄로 사람들이 따라 쓰고 싶을 문장을 뽑는 자리','정말 고객이 어디서 이탈했는지 찾는 자리','낯선 아이디어를 당일 테스트하는 자리','스쳐 지나칠 두 팀의 공동 프로젝트를 만드는 자리']],
+[0,'회고 때 “그때 내가 좀 잘했지” 싶었던 순간은?',[0,1,3,4],['엉킨 결정을 풀어서 제시간에 내보냈다','사람들이 우리가 만든 표현을 자기 말처럼 썼다','마지막 날 제안을 바꿔 주문 목표를 넘겼다','다들 믿던 설명과 실제 원인이 다르다는 걸 밝혔다']],
+[1,'다음 캠페인이 끝난 날 어떤 말이 가장 오래 남을까요?',[0,2,5,3],['덕분에 다들 지금 뭘 해야 하는지 알겠더라','끝까지 지킨 그 부분 때문에 우리 제품을 골랐대','네가 해보자던 이상한 버전이 제일 잘됐어','네가 바꾼 제안을 올리자마자 주문이 들어왔어']],
+[0,'신제품 반응이 애매했을 때 실제로 내 입에서 나온 말은?',[1,3,4,5],['사람들이 무슨 말에 반응했는지부터 봐요','결제까지 간 사람은 얼마나 돼요?','비교할 조건부터 맞춰봐요','작은 버전부터 오늘 띄워봐요']],
+[1,'일주일짜리 프로젝트를 골라 맡는다면 무엇을 놓치기 아까워요?',[0,2,1,6],['일이 막히는 팀이 각자 판단하며 움직이게 만들기','여기서만 살 수 있겠다 싶은 제품의 차이 완성하기','친구에게 보내고 싶을 캠페인 한 편 만들기','서로 모르던 두 브랜드의 공동 출시 만들기']],
+[0,'문의가 몰렸던 날, 가장 먼저 해결하려 했던 건?',[6,2,0,3],['함께 풀 수 있는 사람을 찾았다','고객에게 한 약속을 지킬 수 있는지 확인했다','처리를 맡을 사람과 순서를 정했다','구매를 막는 문제부터 해결했다']],
+[1,'다음 프로젝트에서 하루를 쓸 수 있다면 어디에 쓸래요?',[4,6,1,5],['반응이 갈린 이유를 찾아보기','새로운 협업 상대와 첫 기획 잡기','고객이 그대로 따라 할 한 줄 써보기','생각만 해온 아이디어를 바로 테스트하기']],
+[0,'클릭만 늘고 주문은 그대로였던 날, 남은 한 시간을 어떻게 썼어요?',[5,4,3,1],['한 요소를 바꾼 작은 버전을 올렸다','어느 단계에서 흐름이 달라졌는지 비교했다','구매 혜택이나 제안을 손봤다','고객이 무슨 표현에 반응했는지 살폈다']],
+[1,'다음 주에 시간이 갑자기 생겼다는 연락이 왔어요. 어느 일에 쓰고 싶어요?',[2,3,6,5],['고객이 알아볼 제품의 한 끗 더 다듬기','구매를 망설이는 고객에게 새 제안 만들기','함께하면 재밌을 팀과 첫 작업 잡기','작지만 새로운 아이디어 바로 시험하기']]
+];
+let page=-1, answers=[], result=[4,1];
+const backend={url:'',key:''};
+const configured=Boolean(backend.url&&backend.key);
+let responseId=null,saved=false;
+document.querySelector('#data-notice').textContent=configured?'응답은 유형 결과와 통계 분석에 사용해요. 이메일은 커피챗 안내 신청 시에만 저장해요.':'미리보기 · 응답을 저장하지 않아요.';
+async function rpc(name,body){
+ const response=await fetch(backend.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:backend.key,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw Error('Save failed');
+ if(response.status!==204)return response.json();
+}
+const app=document.querySelector('#app');
+const intro=()=>{page=-1;app.innerHTML='<div class="intro"><div class="art" aria-hidden="true">🦦</div><h1>나는 어떤<br>마케터일까?</h1><p>일하다 보면 마주치는 12가지 순간.<br>가장 내 얘기 같은 답을 골라보세요.</p><button class="primary" onclick="go(0)">테스트 시작</button> <button onclick="showResult(4,1)">결과 미리보기</button></div>'};
+function meter(done,label){return '<div class="meter"><div class="labels"><small>'+label+'</small><small>'+done+' / '+qs.length+' 완료</small></div><progress aria-label="퀴즈 진행률" max="'+qs.length+'" value="'+done+'"></progress></div>'}
+function go(index){
+ page=index;
+ if(index===qs.length){profile();return}
+ const [axis,prompt,keys,options]=qs[index];
+ app.innerHTML=meter(answers.filter(Number.isInteger).length,'문항 '+(index+1)+' · '+(qs.length-index-1)+'문항 더 남음')+'<section><h2 tabindex="-1">'+prompt+'</h2>'+options.map((o,k)=>'<button class="choice '+(answers[index]===k?'chosen':'')+'" onclick="pick('+k+')"><span>'+String.fromCharCode(65+k)+'</span>'+o+'</button>').join('')+'<div class="row"><button class="quiet" onclick="'+(index?'go('+(index-1)+')':'intro()')+'">← 이전</button>'+(axis===0?'<button class="quiet" onclick="pick(-1)">비슷한 경험이 없어요</button>':'')+'</div></section>';
+ app.querySelector('h2').focus();window.scrollTo(0,0);
+}
+function pick(choice){answers[page]=choice;go(page+1)}
+const roles=['브랜드','콘텐츠·SNS','퍼포먼스·그로스','CRM·리텐션','프로덕트 마케팅','마케팅 전반','기타'];
+const years=['1년 미만','1~3년 미만','3~5년 미만','5~10년 미만','10년 이상'];
+const duties=['일정·예산·조율','콘텐츠·광고 제작','SNS·고객 반응 관리','브랜드·제품 메시지','광고·전환 개선','고객 조사·성과 분석','CRM·재구매','제휴·인플루언서','기타'];
+function field(label,options){return '<label>'+label+'<select><option value="">선택하세요</option>'+options.map(x=>'<option>'+x+'</option>').join('')+'</select></label>'}
+
+const profileKeys=['career','role','daily_work','decision_work','gender','job_change','satisfaction'];
+const profileQuestions=[
+ ['마케팅 일을 한 지 얼마나 됐나요?',[...years,'실무 경험 없음']],
+ ['지금 맡은 역할에 가장 가까운 것은 무엇인가요?',[...roles,'해당 없음']],
+ ['최근 4주 동안 가장 많이 시간을 쓴 업무는 무엇인가요?',[...duties,'해당 없음']],
+ ['최근 4주 동안 직접 결정하거나 바꾼 일이 가장 많았던 업무는 무엇인가요?',[...duties,'대부분 정해진 방향으로 진행','해당 없음']],
+ ['성별을 알려주세요.',['여성','남성','기타','응답하지 않음']],
+ ['현재 이직을 어느 정도 생각하고 있나요?',['가능한 빨리','1~2년 이내','언젠가','아직 없음','해당 없음']],
+ ['마케터로 일하는 데 얼마나 만족하나요?',['1 전혀 만족하지 않음','2 별로 만족하지 않음','3 보통','4 대체로 만족','5 매우 만족','해당 없음']]
+];
+let profileStep=0, profileAnswers={};
+function profile(){
+ const i=profileStep,multiple=i===2,[prompt, options]=profileQuestions[i];
+ const selected=[profileAnswers[profileKeys[i]]??[]].flat();
+ app.innerHTML='<div class="meter"><div class="labels"><small>기본 정보 '+(i+1)+' / 7</small><small>'+(6-i)+'문항 더 남음</small></div><progress aria-label="기본 정보 진행률" max="7" value="'+i+'"></progress></div><section><h2 tabindex="-1">'+prompt+'</h2>'+(multiple?'<small>최대 2개까지 선택할 수 있어요.</small>':'')+
+ options.map((option,j)=>'<button class="choice '+(selected.includes(option)?'chosen':'')+'" aria-pressed="'+selected.includes(option)+'" onclick="setProfile('+j+')">'+option+'</button>').join('')+
+ '<div class="row"><button onclick="backProfile()">← 이전</button><button class="primary" onclick="'+(i===6?'finish(this)':'profileStep++;profile()')+'">'+(i===6?'내 결과 보기':'다음 →')+'</button></div><p id="save-status" role="status"></p></section>';
+ app.querySelector('h2').focus();
+ window.scrollTo(0,0);
+}
+function setProfile(index){
+ const i=profileStep,key=profileKeys[i],value=profileQuestions[i][1][index];
+ if(i!==2){profileAnswers[key]=value;profile();return}
+ const current=profileAnswers[key]??[];
+ profileAnswers[key]=current.includes(value)?current.filter(item=>item!==value):
+ value==='해당 없음'?[value]:[...current.filter(item=>item!=='해당 없음').slice(-1),value];
+ profile();
+}
+function backProfile(){
+ if(profileStep===0){go(qs.length-1);return}
+ profileStep--; profile();
+}
+async function finish(button){
+ const winners=[0,1].map(axis=>{
+  const hits=Array(7).fill(0),seen=Array(7).fill(0);
+  qs.forEach(([a,_,keys],i)=>{if(a!==axis||answers[i]<0||answers[i]===undefined)return;keys.forEach(k=>seen[k]++);hits[keys[answers[i]]]++});
+  return hits.some(Boolean)?hits.map((n,i)=>({i,n,ratio:seen[i]?n/seen[i]:0})).sort((a,b)=>b.ratio-a.ratio||b.n-a.n)[0].i:undefined
+ });
+ if(configured){
+  button.disabled=true;
+  const status=document.querySelector('#save-status');
+  status.textContent='응답을 저장하고 있어요.';
+  responseId??=crypto.randomUUID();
+  const profile={...profileAnswers};
+  try{
+   const verified=await rpc('submit_marketer_quiz',{p_id:responseId,p_answers:answers,p_profile:profile});
+   winners[0]=verified.result_type??undefined; winners[1]=verified.interest_type;
+   saved=true;
+  }catch{
+   status.textContent='응답을 저장하지 못했어요. 답변은 남아 있으니 다시 눌러주세요.';
+   button.disabled=false;
+   return;
+  }
+ }
+ showResult(...winners)
+}
+function showResult(type,interest,shared=false){
+ result=[type,interest];const t=types[type];
+ app.innerHTML='<section class="card"><small>내 마케터 유형</small>'+(t?'<div class="art" aria-hidden="true">'+t[1]+'</div><h1>'+t[0]+'</h1><h2>'+t[2]+'</h2><p>'+t[3]+'</p>':'<h2>이번 응답으로는 유형을 고르기 어려워요.</h2>')+'</section>'+(shared?'': '<section><h2>어쩌면 당신이 끌리는 일</h2><p>'+types[interest][4]+'</p></section>')+'<section class="row">'+(shared||!t?'':'<button class="primary" onclick="saveCard()">공유 카드 이미지 저장</button><button onclick="shareLink()">링크 공유</button>')+'<button onclick="restart()">'+(shared?'나도 테스트하기':'처음으로')+'</button><small id="notice" role="status"></small></section>'+(shared?'':'<section id="coffee"><h2>마케터와 커피챗을 해보고 싶어요?</h2><div class="row"><button class="primary" onclick="coffeeForm()">만나고 싶은 사람 남기기</button><button onclick="coffeeDone()">건너뛰기</button></div></section>');window.scrollTo(0,0)
+}
+function restart(){history.replaceState(null,'',location.href.split('#')[0]);answers=[];responseId=null;saved=false;profileStep=0;profileAnswers={};intro()}
+function coffeeForm(){
+ document.querySelector('#coffee').innerHTML='<form class="fields" onsubmit="event.preventDefault();saveCoffee(this)"><h2>어떤 마케터를 만나고 싶어요?</h2>'+field('만나고 싶은 마케터의 연차',[...years,'상관없어요'])+field('만나고 싶은 마케터의 직무',[...roles,'아직 모르겠어요'])+'<label>왜 만나고 싶어요?<textarea required maxlength="500" placeholder="예: 직무 전환 후 처음 맡은 프로젝트가 궁금해요."></textarea></label><label>커피챗이 열리면 안내받을래요?<select onchange="contact(this.value)"><option value="">관심만 남길래요</option><option value="yes">네, 안내받고 싶어요</option></select></label><div id="contact"></div><p class="coffee-status" role="status"></p><div class="row"><button class="primary">응답 완료</button><button type="button" onclick="coffeeDone()">건너뛰기</button></div></form>'
+}
+function contact(value){document.querySelector('#contact').innerHTML=value?'<label>이메일<input type="email" required placeholder="you@example.com"></label>':''}
+async function saveCoffee(form){
+ if(!configured){coffeeDone(true);return}
+ const status=form.querySelector('.coffee-status');
+ if(!saved){status.textContent='테스트를 완료한 뒤 신청할 수 있어요.';return}
+ const [career,role]=form.querySelectorAll('select');
+ if(!career.value||!role.value){status.textContent='연차와 직무를 골라주세요.';return}
+ const button=form.querySelector('button');
+ button.disabled=true;
+ const email=form.querySelector('input[type=email]')?.value||null;
+ try{
+  await rpc('submit_marketer_coffee',{p_id:responseId,p_career:career.value,p_role:role.value,p_reason:form.querySelector('textarea').value,p_email:email});
+  document.querySelector('#coffee').innerHTML='<p role="status">'+(email?'안내 신청을 받았어요.':'커피챗 관심을 남겼어요.')+'</p>';
+ }catch{
+  status.textContent='저장하지 못했어요. 입력한 내용은 남아 있으니 다시 눌러주세요.';
+  button.disabled=false;
+ }
+}
+function coffeeDone(submitted=false){document.querySelector('#coffee').innerHTML='<p role="status">'+(submitted?'커피챗 입력 흐름을 확인했어요. 이 시안에서는 연락처가 저장되지 않아요.':'커피챗을 건너뛰었어요.')+'</p>'}
+function shareLink(){
+ const notice=document.querySelector('#notice');
+ if(!/^https?:$/.test(location.protocol)){notice.textContent='공유 링크는 웹에 배포한 뒤 사용할 수 있어요. 지금은 카드 이미지를 저장할 수 있어요.';return}
+ const url=new URL(location.href);url.hash='type='+result[0];
+ navigator.clipboard.writeText(url.href).then(()=>notice.textContent='링크를 복사했어요.').catch(()=>notice.textContent=url.href)
+}
+function saveCard(){
+ const [name,emoji,line]=types[result[0]], canvas=document.createElement('canvas');canvas.width=900;canvas.height=700;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#eaf0ff';ctx.fillRect(0,0,900,700);ctx.fillStyle='#f5d784';ctx.beginPath();ctx.arc(450,245,134,0,Math.PI*2);ctx.fill();
+ ctx.textAlign='center';ctx.fillStyle='#202c24';ctx.font='125px system-ui';ctx.fillText(emoji,450,288);ctx.font='bold 82px system-ui';ctx.fillText(name,450,448);
+ ctx.font='34px system-ui';ctx.fillText(line,450,525);ctx.font='24px system-ui';ctx.fillText('나는 어떤 마케터일까?',450,620);
+ const a=document.createElement('a');a.download='marketer-result.png';a.href=canvas.toDataURL();a.click()
+}
+const shared=location.hash.match(/^#type=([0-6])$/);if(shared)showResult(Number(shared[1]),1,true);else intro()
+</script></html>
