@@ -27,7 +27,7 @@ const qs=[
 [1,'다음 주에 시간이 갑자기 생겼다는 연락이 왔어요. 어느 일에 쓰고 싶어요?',[2,3,6,5],['고객이 알아볼 제품의 한 끗 더 다듬기','구매를 망설이는 고객에게 새 제안 만들기','함께하면 재밌을 팀과 첫 작업 잡기','작지만 새로운 아이디어 바로 시험하기']]
 ];
 let page=-1, answers=[], result=[4,1];
-const backend={url:'',key:''};
+const backend={url:'https://gyqztxxbzgcknxwyvdnw.supabase.co',key:'sb_publishable_zQ1Bwn2-h02YcFvbjmct5A_1XBi1xjf'};
 const configured=Boolean(backend.url&&backend.key);
 let responseId=null,saved=false;
 document.querySelector('#data-notice').textContent=configured?'응답은 유형 결과와 통계 분석에 사용해요. 이메일은 커피챗 안내 신청 시에만 저장해요.':'미리보기 · 응답을 저장하지 않아요.';
