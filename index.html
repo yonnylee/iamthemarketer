@@ -13,18 +13,198 @@ const types=[
 ['모험형','🐿️','일단 스위치를 눌러보는 다람쥐','작게 띄워본 시도가 예상과 다른 가능성을 보여주는 순간이 좋아요.','낯선 아이디어를 직접 띄우고 어디까지 갈지 보고 싶어요.'],
 ['연결형','🦊','만나면 재밌을 얼굴부터 떠올리는 여우','서로 모르던 두 사람이 만나 새로운 일을 벌이는 순간이 좋아요.','아무도 생각하지 못한 두 팀을 연결해서 첫 협업을 만들고 싶어요.']];
 const qs=[
-[0,'팀원이 “이건 너한테 먼저 보여주고 싶었어”라며 보내는 건 보통 뭐예요?',[0,1,2,4],['누가 언제 결정할지 정리가 안 된 출시 일정','사람들이 친구에게 보내고 싶어 할지 궁금한 광고 초안','고객에게 약속해도 될지 애매한 신제품 설명','결과는 나왔는데 이유를 모르는 성과표']],
-[1,'오후 일정이 통째로 비었어요. 나도 모르게 손이 가는 건?',[5,6,3,2],['낯선 첫 문장으로 광고 시안 만들어보기','잘 어울리는 브랜드에 협업 아이디어 적어보기','장바구니에 담아둔 사람이 오늘 결제할 이유 붙여보기','단골이 우리 제품에서 느낀 차이 들어보기']],
-[0,'최근 출시 직전에 일이 꼬였을 때, 제일 먼저 한 행동은?',[0,3,2,6],['오늘 결정할 일부터 나누고 담당자를 정했다','주문에 가장 큰 영향을 줄 부분 하나를 손봤다','지금 버전이 고객에게 한 약속을 지키는지 확인했다','이 문제를 같이 풀 사람에게 연락했다']],
-[1,'동료가 일하는 모습을 구경할 수 있다면 어디에 앉을래요?',[1,4,5,6],['댓글 몇 줄로 사람들이 따라 쓰고 싶을 문장을 뽑는 자리','정말 고객이 어디서 이탈했는지 찾는 자리','낯선 아이디어를 당일 테스트하는 자리','스쳐 지나칠 두 팀의 공동 프로젝트를 만드는 자리']],
-[0,'회고 때 “그때 내가 좀 잘했지” 싶었던 순간은?',[0,1,3,4],['엉킨 결정을 풀어서 제시간에 내보냈다','사람들이 우리가 만든 표현을 자기 말처럼 썼다','마지막 날 제안을 바꿔 주문 목표를 넘겼다','다들 믿던 설명과 실제 원인이 다르다는 걸 밝혔다']],
-[1,'다음 캠페인이 끝난 날 어떤 말이 가장 오래 남을까요?',[0,2,5,3],['덕분에 다들 지금 뭘 해야 하는지 알겠더라','끝까지 지킨 그 부분 때문에 우리 제품을 골랐대','네가 해보자던 이상한 버전이 제일 잘됐어','네가 바꾼 제안을 올리자마자 주문이 들어왔어']],
-[0,'신제품 반응이 애매했을 때 실제로 내 입에서 나온 말은?',[1,3,4,5],['사람들이 무슨 말에 반응했는지부터 봐요','결제까지 간 사람은 얼마나 돼요?','비교할 조건부터 맞춰봐요','작은 버전부터 오늘 띄워봐요']],
-[1,'일주일짜리 프로젝트를 골라 맡는다면 무엇을 놓치기 아까워요?',[0,2,1,6],['일이 막히는 팀이 각자 판단하며 움직이게 만들기','여기서만 살 수 있겠다 싶은 제품의 차이 완성하기','친구에게 보내고 싶을 캠페인 한 편 만들기','서로 모르던 두 브랜드의 공동 출시 만들기']],
-[0,'문의가 몰렸던 날, 가장 먼저 해결하려 했던 건?',[6,2,0,3],['함께 풀 수 있는 사람을 찾았다','고객에게 한 약속을 지킬 수 있는지 확인했다','처리를 맡을 사람과 순서를 정했다','구매를 막는 문제부터 해결했다']],
-[1,'다음 프로젝트에서 하루를 쓸 수 있다면 어디에 쓸래요?',[4,6,1,5],['반응이 갈린 이유를 찾아보기','새로운 협업 상대와 첫 기획 잡기','고객이 그대로 따라 할 한 줄 써보기','생각만 해온 아이디어를 바로 테스트하기']],
-[0,'클릭만 늘고 주문은 그대로였던 날, 남은 한 시간을 어떻게 썼어요?',[5,4,3,1],['한 요소를 바꾼 작은 버전을 올렸다','어느 단계에서 흐름이 달라졌는지 비교했다','구매 혜택이나 제안을 손봤다','고객이 무슨 표현에 반응했는지 살폈다']],
-[1,'다음 주에 시간이 갑자기 생겼다는 연락이 왔어요. 어느 일에 쓰고 싶어요?',[2,3,6,5],['고객이 알아볼 제품의 한 끗 더 다듬기','구매를 망설이는 고객에게 새 제안 만들기','함께하면 재밌을 팀과 첫 작업 잡기','작지만 새로운 아이디어 바로 시험하기']]
+  [
+    0,
+    "팀원이 당신에게 도움을 요청하는 건 보통 어떤 내용이에요?",
+    [
+      0,
+      1,
+      2,
+      4
+    ],
+    [
+      "출시 일정과 전체 스케줄을 같이 확인해달라고 한다.",
+      "광고 초안을 보여주고 어떻게 발전시키면 좋을지 물어본다.",
+      "신제품을 설명할 때 애매한 부분을 함께 확인해달라고 한다.",
+      "성과는 잘 나왔는데 왜 잘됐는지 함께 고민해달라고 한다."
+    ]
+  ],
+  [
+    1,
+    "만약! 오후 일정이 통째로 비었을 때, 나도 모르게 손이 가는 건? (미안해요, 퇴근은 옵션에서 뺄게요 😉)",
+    [
+      5,
+      6,
+      3,
+      2
+    ],
+    [
+      "눈길을 확 끌 광고 시안을 만들어본다.",
+      "잘 어울리는 브랜드와의 협업 아이디어를 끄적여본다.",
+      "장바구니에 담아둔 사람들이 결제하게 할 방법을 떠올려본다.",
+      "단골 고객이 우리 제품을 좋아하는 이유가 뭘지 고민해본다."
+    ]
+  ],
+  [
+    0,
+    "제품이나 서비스 출시 직전에 계획이 꼬였다면, 당신이 제일 먼저 했을 행동은?",
+    [
+      0,
+      3,
+      2,
+      6
+    ],
+    [
+      "오늘 결정할 일을 정리하고, 업무를 나누거나 내가 할 일을 확인한다.",
+      "주문이나 결제에 가장 큰 영향을 줄 부분을 찾아 손본다.",
+      "지금 버전이 기존 고객에게 어떤 영향을 줄지 확인하고 대응책을 마련한다.",
+      "문제를 정리하고, 함께 해결할 수 있는 사람에게 연락한다."
+    ]
+  ],
+  [
+    1,
+    "하루 동안 투명인간이 되어 동경하던 ‘일잘러’를 관찰할 수 있다면, 누구를 따라갈래요? (사무실 안에서만 가능해요 😉)",
+    [
+      1,
+      4,
+      5,
+      6
+    ],
+    [
+      "카피 한 줄을 기가 막히게 쓰는 천재 광고 기획자",
+      "데이터로 고객이 어디서 왜 들어왔는지 밝혀내는 마케팅 애널리스트",
+      "낯선 아이디어도 새 채널에 거침없이 올려보는 실험가",
+      "필요한 일이 생기면 주변 팀과 어떻게든 협업을 만들어내는 관계의 마술사"
+    ]
+  ],
+  [
+    0,
+    "커리어를 돌아볼 때, ‘아, 그래도 그때 그건 내가 정말 잘했어’ 싶었던 순간은?",
+    [
+      0,
+      1,
+      3,
+      4
+    ],
+    [
+      "의사결정에서 얽힌 실타래를 풀어 제시간에 일을 끝냈을 때",
+      "사람들이 우리가 만든 표현을 밈처럼 써서 바이럴이 됐을 때",
+      "월말까지 이것저것 시도한 끝에 막판에 월 목표를 넘겼을 때",
+      "다들 짐작하던 원인이 틀렸다는 걸 데이터로 보여주고 실제 이유를 밝혔을 때"
+    ]
+  ],
+  [
+    1,
+    "오랫동안 공들인 캠페인을 마무리했어요. 어떤 한마디를 들으면 가장 보람 있을까요?",
+    [
+      0,
+      2,
+      5,
+      3
+    ],
+    [
+      "“너 덕분에 다들 우왕좌왕하지 않고 할 일을 챙겼대.”",
+      "“네가 끝까지 밀어붙인 그 포인트에 반해서 산 고객이 있대.”",
+      "“팀 안에서 제일 인기 없던 네 버전이 어떻게 이렇게 반응이 좋지?”",
+      "“네가 제안한 거 올리자마자 주문이 조금씩 늘던데?”"
+    ]
+  ],
+  [
+    0,
+    "신제품이나 신규 서비스의 반응이 애매할 때, 당신은 어떻게 대처할 건가요?",
+    [
+      1,
+      3,
+      4,
+      5
+    ],
+    [
+      "“사람들이 남긴 코멘트가 있나요?”",
+      "“구매나 주요 행동으로 얼마나 이어졌어요? 전체 인원은요?”",
+      "“이전에 출시했던 제품이나 서비스의 초기 반응 수치와 비교해봐요.”",
+      "“작게 가설을 세우고, 한 가지를 수정해서 다시 띄워봐요.”"
+    ]
+  ],
+  [
+    1,
+    "다음 캠페인에서 딱 한 가지 결과만 만들 수 있다면, 어떤 게 가장 욕심나요?",
+    [
+      0,
+      2,
+      1,
+      6
+    ],
+    [
+      "매번 일이 막히던 팀이 일정대로 움직여 캠페인을 마친다.",
+      "고객이 ‘이 제품은 이게 달라서 골랐어요’라고 말한다.",
+      "사람들이 우리 캠페인을 친구에게 먼저 보내기 시작한다.",
+      "만날 일이 없던 두 브랜드의 첫 공동 캠페인이 성사된다."
+    ]
+  ],
+  [
+    0,
+    "서비스나 상품 문의가 갑자기 확 몰린 날, 가장 먼저 해결하고 싶은 건?",
+    [
+      6,
+      2,
+      0,
+      3
+    ],
+    [
+      "문의를 함께 응대해줄 사람을 찾는다.",
+      "고객에게 내건 약속을 실제로 지킬 수 있었는지 확인한다.",
+      "응대 순서를 정리하고 누가 처리할 수 있는지 확인한다.",
+      "구매나 결제에 지장이 있는지 먼저 보고, 영향이 작으면 우선순위를 낮춘다."
+    ]
+  ],
+  [
+    1,
+    "당신이 하고 싶은 프로젝트를 딱 하나 고를 수 있다면, 어떤 일을 할래요?",
+    [
+      4,
+      6,
+      3,
+      2
+    ],
+    [
+      "신제품 반응이 극과 극으로 갈린 이유를 분석하고 대응책을 만든다.",
+      "새로운 협업 상대와 사람들이 널리 공유할 브랜드 캠페인을 기획한다.",
+      "고객이 더 구매하게 만드는 요소를 찾아 매출을 높이는 캠페인을 기획한다.",
+      "기존 제품이나 서비스의 아쉬운 부분을 찾아 업그레이드한다."
+    ]
+  ],
+  [
+    0,
+    "광고 클릭은 늘었는데 구매는 그대로라는 걸 발견했어요. 남은 한 시간을 어떻게 쓰겠어요?",
+    [
+      5,
+      4,
+      3,
+      0
+    ],
+    [
+      "광고 소재를 수정해서 테스트를 한 번 더 돌린다.",
+      "어느 단계에서 이탈했는지 데이터를 세분화해 분석한다.",
+      "추가로 제시할 구매 혜택이나 조건이 있는지 알아본다.",
+      "이탈이 큰 구간만 빠르게 파악하고 할 일 목록과 순서를 정한다."
+    ]
+  ],
+  [
+    1,
+    "프로젝트 기한이 일주일 늘어났어요. 더 생긴 시간을 어디에 쓰겠어요?",
+    [
+      0,
+      1,
+      5,
+      3
+    ],
+    [
+      "전체 일정을 다시 훑어보면서 빠진 업무나 확인이 필요한 부분을 챙긴다.",
+      "그동안 아쉬웠던 메시지나 콘텐츠를 다듬어 고객이 더 반응할 만하게 만든다.",
+      "시간이 모자라 포기했던 새 시도를 하나 더 해본다.",
+      "성과를 내야 할 시점이 밀리면서 주문이나 목표 달성에 생길 영향을 확인한다."
+    ]
+  ]
 ];
 let page=-1, answers=[], result=[4,1];
 const backend={url:'https://gyqztxxbzgcknxwyvdnw.supabase.co',key:'sb_publishable_zQ1Bwn2-h02YcFvbjmct5A_1XBi1xjf'};
@@ -52,32 +232,41 @@ const years=['1년 미만','1~3년 미만','3~5년 미만','5~10년 미만','10�
 const duties=['일정·예산·조율','콘텐츠·광고 제작','SNS·고객 반응 관리','브랜드·제품 메시지','광고·전환 개선','고객 조사·성과 분석','CRM·재구매','제휴·인플루언서','기타'];
 function field(label,options){return '<label>'+label+'<select><option value="">선택하세요</option>'+options.map(x=>'<option>'+x+'</option>').join('')+'</select></label>'}
 
-const profileKeys=['career','role','daily_work','decision_work','gender','job_change','satisfaction'];
+const aspirant='마케터 지망생';
+const workOptions=[...duties.filter(x=>x!=='기타'),'팀원 매니지먼트 및 타팀과 커뮤니케이션','기타'];
 const profileQuestions=[
- ['마케팅 일을 한 지 얼마나 됐나요?',[...years,'실무 경험 없음']],
- ['지금 맡은 역할에 가장 가까운 것은 무엇인가요?',[...roles,'해당 없음']],
- ['최근 4주 동안 가장 많이 시간을 쓴 업무는 무엇인가요?',[...duties,'해당 없음']],
- ['최근 4주 동안 직접 결정하거나 바꾼 일이 가장 많았던 업무는 무엇인가요?',[...duties,'대부분 정해진 방향으로 진행','해당 없음']],
- ['성별을 알려주세요.',['여성','남성','기타','응답하지 않음']],
- ['현재 이직을 어느 정도 생각하고 있나요?',['가능한 빨리','1~2년 이내','언젠가','아직 없음','해당 없음']],
- ['마케터로 일하는 데 얼마나 만족하나요?',['1 전혀 만족하지 않음','2 별로 만족하지 않음','3 보통','4 대체로 만족','5 매우 만족','해당 없음']]
+ ['role','지금 맡은 역할에 가장 가까운 것은 무엇인가요?',['브랜드 마케터','콘텐츠 마케터 (SNS)','퍼포먼스·그로스 마케터','CRM 마케터 (리텐션)','프로덕트 마케터','마케팅 운영 총괄',aspirant,'기타']],
+ ['career','마케팅 일을 한 지 얼마나 됐나요?',[...years,'실무 경험 없음']],
+ ['daily_work','최근 4주 동안 가장 많이 시간을 쓴 업무는 무엇인가요?',workOptions],
+ ['decision_work','최근 4주 동안 직접 결정하거나 바꾼 일이 가장 많았던 업무는 무엇인가요?',[...workOptions,'대부분 정해진 방향으로 진행','해당 없음']],
+ ['gender','성별을 알려주세요.',['여성','남성','기타','응답하지 않음']],
+ ['job_change','현재 이직을 어느 정도 생각하고 있나요?',['가능한 빨리','1~2년 이내','언젠가','아직 없음','해당 없음']],
+ ['satisfaction','마케터로 일하는 데 얼마나 만족하나요?',['1 전혀 만족하지 않음','2 별로 만족하지 않음','3 보통','4 대체로 만족','5 매우 만족','해당 없음']]
 ];
 let profileStep=0, profileAnswers={};
+function activeProfile(){
+ return profileAnswers.role===aspirant?profileQuestions.filter(([key])=>!['career','daily_work','decision_work'].includes(key)):profileQuestions;
+}
 function profile(){
- const i=profileStep,multiple=i===2,[prompt, options]=profileQuestions[i];
- const selected=[profileAnswers[profileKeys[i]]??[]].flat();
- app.innerHTML='<div class="meter"><div class="labels"><small>기본 정보 '+(i+1)+' / 7</small><small>'+(6-i)+'문항 더 남음</small></div><progress aria-label="기본 정보 진행률" max="7" value="'+i+'"></progress></div><section><h2 tabindex="-1">'+prompt+'</h2>'+(multiple?'<small>최대 2개까지 선택할 수 있어요.</small>':'')+
+ const steps=activeProfile(),i=profileStep,[key,prompt,options]=steps[i],multiple=key==='daily_work',last=i===steps.length-1;
+ const selected=[profileAnswers[key]??[]].flat();
+ app.innerHTML='<div class="meter"><div class="labels"><small>기본 정보 '+(i+1)+' / '+steps.length+'</small><small>'+(steps.length-i-1)+'문항 더 남음</small></div><progress aria-label="기본 정보 진행률" max="'+steps.length+'" value="'+i+'"></progress></div><section><h2 tabindex="-1">'+prompt+'</h2>'+(multiple?'<small>최대 2개까지 선택할 수 있어요.</small>':'')+
  options.map((option,j)=>'<button class="choice '+(selected.includes(option)?'chosen':'')+'" aria-pressed="'+selected.includes(option)+'" onclick="setProfile('+j+')">'+option+'</button>').join('')+
- '<div class="row"><button onclick="backProfile()">← 이전</button><button class="primary" onclick="'+(i===6?'finish(this)':'profileStep++;profile()')+'">'+(i===6?'내 결과 보기':'다음 →')+'</button></div><p id="save-status" role="status"></p></section>';
+ '<div class="row"><button onclick="backProfile()">← 이전</button><button class="primary" onclick="'+(last?'finish(this)':'profileStep++;profile()')+'">'+(last?'내 결과 보기':'다음 →')+'</button></div><p id="save-status" role="status"></p></section>';
  app.querySelector('h2').focus();
  window.scrollTo(0,0);
 }
 function setProfile(index){
- const i=profileStep,key=profileKeys[i],value=profileQuestions[i][1][index];
- if(i!==2){profileAnswers[key]=value;profile();return}
- const current=profileAnswers[key]??[];
- profileAnswers[key]=current.includes(value)?current.filter(item=>item!==value):
- value==='해당 없음'?[value]:[...current.filter(item=>item!=='해당 없음').slice(-1),value];
+ const [key,,options]=activeProfile()[profileStep],value=options[index];
+ if(key==='daily_work'){
+  const current=profileAnswers[key]??[];
+  profileAnswers[key]=current.includes(value)?current.filter(item=>item!==value):[...current.slice(-1),value];
+ }else{
+  profileAnswers[key]=value;
+  if(key==='role'&&value===aspirant){
+   for(const stale of ['career','daily_work','decision_work'])delete profileAnswers[stale];
+  }
+ }
  profile();
 }
 function backProfile(){
@@ -97,7 +286,7 @@ async function finish(button){
   responseId??=crypto.randomUUID();
   const profile={...profileAnswers};
   try{
-   const verified=await rpc('submit_marketer_quiz',{p_id:responseId,p_answers:answers,p_profile:profile});
+   const verified=await rpc('submit_marketer_quiz_v2',{p_id:responseId,p_answers:answers,p_profile:profile});
    winners[0]=verified.result_type??undefined; winners[1]=verified.interest_type;
    saved=true;
   }catch{
